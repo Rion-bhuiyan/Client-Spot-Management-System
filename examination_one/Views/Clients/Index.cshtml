@@ -1,0 +1,52 @@
+﻿@model IEnumerable<examination_one.Models.Client>
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="row">
+    <div class="col">
+        <h2 class="display-4">Client List</h2>
+        <div class="d-flex justify-content-end">
+            <a class="btn btn-primary btn-sm mb-2" href="@Url.Action("Create","Clients")">Add New Client</a>
+        </div>
+        <div>
+            @foreach (var clnt in Model)
+            {
+                <div class="card mb-2">
+                    <div class="card-header d-flex justify-content-between">
+                        <div>
+                            <img src="@clnt.Picture" width="32" height="32" style="border-radius:5px;" />
+                            <label class="me-2"><b>Client :</b> @Html.DisplayFor(x => clnt.ClientName)</label>
+                            <label class="me-2"><b>Date Of Birth :</b> @Html.DisplayFor(x => clnt.BirthDate)</label>
+                            <label class="me-2"><b>Age :</b> @Html.DisplayFor(x => clnt.Age)</label>
+                            <label class="me-2"><b>Marital Status :</b> @Html.DisplayFor(x => clnt.MaritalStatus)</label>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <a class="btn btn-success btn-sm me-1" href="@Url.Action("Edit", "Clients", new {id=clnt.ClientId})">Edit</a>
+                            <a class="btn btn-danger btn-sm" href="@Url.Action("Delete", "Clients", new {id=clnt.ClientId})">Delete</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered table-striped table-sm">
+                            <thead class="table-info">
+                                <tr>
+                                    <th>Spot Id</th>
+                                    <th>Spot Name</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in clnt.BookingEntries)
+                                {
+                                    <tr>
+                                        <td>@Html.DisplayFor(x => item.Spot.SpotId)</td>
+                                        <td>@Html.DisplayFor(x => item.Spot.SpotName)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
